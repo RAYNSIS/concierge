@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homeroot"
+version = "0.1.0"
+description = "Run Claude Code from your home directory: no project folder to pick. Prompt routing, memory recall and guard rails as plain Python hooks."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+homeroot = "homeroot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["homeroot*"]
+
+[tool.setuptools.package-data]
+homeroot = ["templates/*"]

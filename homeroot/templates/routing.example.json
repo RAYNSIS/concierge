@@ -1,0 +1,6 @@
+[
+  {"name": "invoice-chaser", "kind": "skill", "phrases": ["overdue invoice", "chase payment", "who owes us"]},
+  {"name": "customer-reply", "kind": "skill", "phrases": ["reply to the customer", "draft a response", "complaint"]},
+  {"name": "site-publish", "kind": "skill", "phrases": ["publish the site", "update the landing page"]},
+  {"name": "lawyer", "kind": "agent", "phrases": ["contract", "legal notice", "terms of service"]}
+]
