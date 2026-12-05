@@ -28,8 +28,8 @@ def search_root(tool_input: dict, cwd: str) -> tuple:
     """(root, pattern relative to root). For an absolute pattern the fixed prefix is the root."""
     pattern = str(tool_input.get("pattern") or "")
     root = resolve(str(tool_input.get("path") or "") or cwd, cwd)
-    if pattern.startswith(("/", "~")):
-        parts = os.path.expanduser(pattern).split("/")
+    if pattern.startswith(("/", "~")) or os.path.isabs(pattern):
+        parts = os.path.expanduser(pattern).replace("\\", "/").split("/")
         fixed = []
         for part in parts:
             if WILDCARDS & set(part):
@@ -42,7 +42,13 @@ def search_root(tool_input: dict, cwd: str) -> tuple:
 
 
 def too_wide(root: str, home: str) -> bool:
-    return root == home or root == "/" or home.startswith(root.rstrip("/") + "/")
+    r, h = os.path.normcase(os.path.normpath(root)), os.path.normcase(os.path.normpath(home))
+    if r == h or os.path.dirname(r) == r:  # the home directory itself, or a filesystem root (/ or C:\\)
+        return True
+    try:
+        return os.path.commonpath([r, h]) == r  # an ancestor of the home directory
+    except ValueError:  # different drives on Windows
+        return False
 
 
 def hint(root: str, pattern: str, home: str) -> str:

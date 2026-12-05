@@ -25,7 +25,7 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        self.env = {"RAYNSIS_HQ_HOME": str(self.root / "hr"), "CLAUDE_CONFIG_DIR": str(self.root / "claude"), "HOME": str(self.root / "home")}
+        self.env = {"RAYNSIS_HQ_HOME": str(self.root / "hr"), "CLAUDE_CONFIG_DIR": str(self.root / "claude"), "HOME": str(self.root / "home"), "USERPROFILE": str(self.root / "home")}
         (self.root / "home").mkdir()
         (self.root / "hr").mkdir()
 
