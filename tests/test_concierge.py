@@ -10,8 +10,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from raynsis_hq import cli  # noqa: E402
-from raynsis_hq.hooks import guard_home_glob, memory_recall, route_prompt, session_topic  # noqa: E402
+from raynsis_concierge import cli  # noqa: E402
+from raynsis_concierge.hooks import guard_home_glob, memory_recall, route_prompt, session_topic  # noqa: E402
 
 
 def run(module, event, env):
@@ -25,7 +25,7 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        self.env = {"RAYNSIS_HQ_HOME": str(self.root / "hr"), "CLAUDE_CONFIG_DIR": str(self.root / "claude"), "HOME": str(self.root / "home"), "USERPROFILE": str(self.root / "home")}
+        self.env = {"RAYNSIS_CONCIERGE_HOME": str(self.root / "hr"), "CLAUDE_CONFIG_DIR": str(self.root / "claude"), "HOME": str(self.root / "home"), "USERPROFILE": str(self.root / "home")}
         (self.root / "home").mkdir()
         (self.root / "hr").mkdir()
 
@@ -130,7 +130,7 @@ class Install(Base):
             now = json.loads(settings.read_text())
             self.assertEqual(len(cli.installed(now)), len(cli.HOOKS))
             self.assertEqual(now["hooks"]["Stop"], mine["hooks"]["Stop"])
-            self.assertTrue(list(settings.parent.glob("settings.json.raynsis-hq-backup-*")))
+            self.assertTrue(list(settings.parent.glob("settings.json.raynsis-concierge-backup-*")))
             self.assertTrue((self.root / "hr" / "routing.json").exists())
             self.assertEqual(cli.main(["undo"]), 0)
         self.assertEqual(json.loads(settings.read_text()), mine)

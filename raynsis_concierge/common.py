@@ -10,8 +10,8 @@ from pathlib import Path
 
 
 def base_dir() -> Path:
-    """Where raynsis-hq keeps its config, state and logs. Override with RAYNSIS_HQ_HOME."""
-    return Path(os.environ.get("RAYNSIS_HQ_HOME") or Path.home() / ".raynsis-hq")
+    """Where raynsis-concierge keeps its config, state and logs. Override with RAYNSIS_CONCIERGE_HOME."""
+    return Path(os.environ.get("RAYNSIS_CONCIERGE_HOME") or Path.home() / ".raynsis-concierge")
 
 
 def claude_dir() -> Path:
@@ -30,7 +30,7 @@ def read_event() -> dict:
 
 
 def log(name: str, record: dict) -> None:
-    """Append one JSON line to ~/.raynsis-hq/log/<name>.jsonl. Logs are append-only so the cost of every hook can be measured later."""
+    """Append one JSON line to ~/.raynsis-concierge/log/<name>.jsonl. Logs are append-only so the cost of every hook can be measured later."""
     try:
         d = base_dir() / "log"
         d.mkdir(parents=True, exist_ok=True)
@@ -57,7 +57,7 @@ def save_json(path: Path, data) -> None:
 
 _WORD = re.compile(r"[^\W\d_]{3,}", re.UNICODE)
 
-# Small, language-neutral stop list; extend it in ~/.raynsis-hq/config.json ("stopwords").
+# Small, language-neutral stop list; extend it in ~/.raynsis-concierge/config.json ("stopwords").
 STOPWORDS = {
     "the", "and", "for", "with", "that", "this", "from", "have", "has", "are", "was", "will", "can", "you", "your", "our",
     "please", "need", "want", "make", "what", "when", "where", "which", "how", "about", "into", "should", "would", "could",

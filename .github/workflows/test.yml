@@ -29,10 +29,10 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Tests
-        run: python -m unittest tests.test_hq -v
+        run: python -m unittest tests.test_concierge -v
       - name: Installed command, piped output (legacy code page on Windows)
         shell: bash
         run: |
           python -m pip install .
-          raynsis-hq --help > out.txt
-          python -c "import io; s = io.open('out.txt', encoding='utf-8').read(); assert 'raynsis-hq' in s, s"
+          raynsis-concierge --help > out.txt
+          python -c "import io; s = io.open('out.txt', encoding='utf-8').read(); assert 'raynsis-concierge' in s, s"

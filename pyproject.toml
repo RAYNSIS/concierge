@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "raynsis-hq"
+name = "raynsis-concierge"
 version = "0.1.0"
 description = "Run Claude Code from your home directory: no project folder to pick. Prompt routing, memory recall and guard rails as plain Python hooks."
 readme = "README.md"
@@ -13,10 +13,10 @@ license-files = ["LICENSE", "NOTICE"]
 dependencies = []
 
 [project.scripts]
-raynsis-hq = "raynsis_hq.cli:main"
+raynsis-concierge = "raynsis_concierge.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["raynsis_hq*"]
+include = ["raynsis_concierge*"]
 
 [tool.setuptools.package-data]
-raynsis_hq = ["templates/*"]
+raynsis_concierge = ["templates/*"]

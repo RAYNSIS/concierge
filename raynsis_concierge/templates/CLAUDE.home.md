@@ -14,7 +14,7 @@ If a folder has its own CLAUDE.md, read that one before working there.
 ## How to work
 
 - I state the job in plain words. Find the folder, the file and the tool yourself; do not ask me which folder.
-- Before saying something does not exist, search the memory notes (`raynsis-hq search <words>`).
+- Before saying something does not exist, search the memory notes (`raynsis-concierge search <words>`).
 - Never start a file search at the home directory; name the folder.
 
 ## Wait for me before
