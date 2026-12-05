@@ -1,8 +1,8 @@
 """UserPromptSubmit hook: name each session after its work, not after its folder.
 
 When every session starts in the home directory, the folder name tells you nothing. This hook derives a topic of
-up to three words from the first prompt (no model call), stores it in ~/.homeroot/sessions/<id>.json and keeps the
-last prompt time fresh. `homeroot sessions` lists them with the command that reopens each one.
+up to three words from the first prompt (no model call), stores it in ~/.raynsis-hq/sessions/<id>.json and keeps the
+last prompt time fresh. `raynsis-hq sessions` lists them with the command that reopens each one.
 """
 from __future__ import annotations
 

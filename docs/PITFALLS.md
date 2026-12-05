@@ -11,4 +11,4 @@ message. Keep the router file short and move detail into notes that are recalled
 The default requires two shared content words and never repeats a note inside a session.
 
 **A session named after a folder is unfindable.** From `~` every session has the same folder. `session_topic`
-keeps a three-word topic per session; `homeroot sessions` prints the resume command.
+keeps a three-word topic per session; `raynsis-hq sessions` prints the resume command.

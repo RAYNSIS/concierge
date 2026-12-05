@@ -1,6 +1,6 @@
 """UserPromptSubmit hook: suggest the skills and agents that fit the request.
 
-The user never picks a folder or names a tool. A routing table (~/.homeroot/routing.json) maps phrases to skills
+The user never picks a folder or names a tool. A routing table (~/.raynsis-hq/routing.json) maps phrases to skills
 and agents; when a phrase appears in the prompt the match is written into the context, so the model sees it before
 it answers. At most three suggestions, each logged with the phrase that triggered it.
 
@@ -34,7 +34,7 @@ def match(prompt: str, table: list) -> list:
 
 
 def render(hits: list) -> str:
-    lines = ["Routing (homeroot): this request matches the following tools."]
+    lines = ["Routing (raynsis-hq): this request matches the following tools."]
     for entry, phrase in hits:
         kind = "agent" if entry.get("kind") == "agent" else "skill"
         lines.append(f'- `{entry["name"]}` ({kind}) · matched phrase: "{phrase}"')

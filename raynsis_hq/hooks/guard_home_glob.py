@@ -63,7 +63,7 @@ def main() -> int:
         if not too_wide(root, home):
             return 0
         log("guard_glob", {"session": event.get("session_id"), "root": root, "pattern": pattern})
-        sys.stderr.write(f"homeroot: a file search rooted at {root} would walk the whole home directory. {hint(root, pattern, home)}\n")
+        sys.stderr.write(f"raynsis-hq: a file search rooted at {root} would walk the whole home directory. {hint(root, pattern, home)}\n")
         return 2
     except Exception:
         return 0

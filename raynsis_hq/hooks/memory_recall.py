@@ -68,7 +68,7 @@ def rank(prompt: str, notes: list, min_shared: int = MIN_SHARED) -> list:
 
 
 def render(picked: list, budget: int = MAX_CHARS) -> str:
-    out = ["Memory (homeroot): notes that match this request."]
+    out = ["Memory (raynsis-hq): notes that match this request."]
     left = budget
     for note, _ in picked:
         piece = f'- {note["name"]}: {note["description"]}'

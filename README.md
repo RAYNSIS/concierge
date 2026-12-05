@@ -1,8 +1,8 @@
-# homeroot (working name)
+# RAYNSIS HQ
 
 **Open one terminal. Say what you need. No project folder, no setup per task.**
 
-homeroot turns Claude Code into a single home-directory assistant. You start `claude` in your home directory and
+raynsis-hq turns Claude Code into a single home-directory assistant. You start `claude` in your home directory and
 state the job in plain words. Four small hooks do the rest:
 
 | Hook | When it runs | What it does |
@@ -17,25 +17,25 @@ Pure Python standard library. No database, no model calls, no network.
 ## Install
 
 ```
-pip install homeroot
-homeroot install
-homeroot doctor
+pip install raynsis-hq
+raynsis-hq install
+raynsis-hq doctor
 ```
 
 `install` backs up `~/.claude/settings.json`, adds four hook entries and leaves every other setting alone.
-`homeroot undo` removes them again. `doctor` prints what it found and what is missing.
+`raynsis-hq undo` removes them again. `doctor` prints what it found and what is missing.
 
 Then:
 
-1. Edit `~/.homeroot/routing.json`: one entry per skill or agent, with the phrases that should trigger it.
-2. Copy `~/.homeroot/CLAUDE.home.md` to `~/CLAUDE.md` and describe where your things live.
+1. Edit `~/.raynsis-hq/routing.json`: one entry per skill or agent, with the phrases that should trigger it.
+2. Copy `~/.raynsis-hq/CLAUDE.home.md` to `~/CLAUDE.md` and describe where your things live.
 3. Start `claude` in your home directory.
 
 ## Daily use
 
 ```
-homeroot sessions
-homeroot search supplier payment
+raynsis-hq sessions
+raynsis-hq search supplier payment
 ```
 
 `sessions` lists recent sessions by topic with the command that reopens each one. `search` looks through your
@@ -49,7 +49,7 @@ The assistant navigates; you describe the job.
 
 ## Measured, not assumed
 
-Every hook appends one JSON line per decision to `~/.homeroot/log/`. Memory recall is strict on purpose: a
+Every hook appends one JSON line per decision to `~/.raynsis-hq/log/`. Memory recall is strict on purpose: a
 recalled note costs context on every later turn. In the system this was extracted from, loosening the matcher
 to one shared word made 41% of recalled notes irrelevant on 179 real prompts; requiring two brought it to 8%.
 Read your own log before changing the thresholds.
@@ -58,7 +58,7 @@ Read your own log before changing the thresholds.
 
 - Tested on macOS with Python 3.9. Linux should work; Windows is not tested yet.
 - The memory directory name is derived from the working directory the way Claude Code does it today. If that
-  changes, set `"memory_dir"` in `~/.homeroot/config.json`.
+  changes, set `"memory_dir"` in `~/.raynsis-hq/config.json`.
 - Hooks fail open: if one breaks, your prompt still goes through.
 
 ## Tests

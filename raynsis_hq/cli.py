@@ -1,4 +1,4 @@
-"""homeroot command line: install, undo, doctor, sessions, search."""
+"""raynsis-hq command line: install, undo, doctor, sessions, search."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ from . import __version__
 from .common import base_dir, claude_dir, load_json, save_json
 from .hooks.memory_recall import memory_dir, parse_note, rank
 
-MARK = "homeroot.hooks."
+MARK = "raynsis_hq.hooks."
 HOOKS = [
     ("UserPromptSubmit", None, "route_prompt"),
     ("UserPromptSubmit", None, "memory_recall"),
@@ -40,7 +40,7 @@ def installed(settings: dict) -> list:
 
 
 def strip(settings: dict) -> int:
-    """Remove every homeroot hook, and any group or event left empty by that. Returns how many were removed."""
+    """Remove every raynsis-hq hook, and any group or event left empty by that. Returns how many were removed."""
     removed = 0
     hooks = settings.get("hooks") or {}
     for event in list(hooks):
@@ -63,10 +63,10 @@ def do_install(_args) -> int:
     path = settings_path()
     settings = load_json(path, {})
     if not isinstance(settings, dict):
-        print(f"homeroot: {path} is not a JSON object; nothing changed.")
+        print(f"raynsis-hq: {path} is not a JSON object; nothing changed.")
         return 1
     if path.exists():
-        backup = path.with_name(f"settings.json.homeroot-backup-{time.strftime('%Y%m%d-%H%M%S')}")
+        backup = path.with_name(f"settings.json.raynsis-hq-backup-{time.strftime('%Y%m%d-%H%M%S')}")
         shutil.copy2(path, backup)
         print(f"backup: {backup}")
     strip(settings)
@@ -84,7 +84,7 @@ def do_install(_args) -> int:
             shutil.copy2(TEMPLATES / name, target)
             print(f"created: {target}")
     print(f"installed {len(HOOKS)} hooks into {path}")
-    print("next: edit ~/.homeroot/routing.json, copy ~/.homeroot/CLAUDE.home.md to ~/CLAUDE.md, then start `claude` in your home directory.")
+    print("next: edit ~/.raynsis-hq/routing.json, copy ~/.raynsis-hq/CLAUDE.home.md to ~/CLAUDE.md, then start `claude` in your home directory.")
     return 0
 
 
@@ -92,7 +92,7 @@ def do_undo(_args) -> int:
     path = settings_path()
     settings = load_json(path, None)
     if not isinstance(settings, dict):
-        print("homeroot: no settings file to change.")
+        print("raynsis-hq: no settings file to change.")
         return 0
     removed = strip(settings)
     if removed:
@@ -109,18 +109,18 @@ def do_doctor(_args) -> int:
         problems += 0 if ok else 1
         print(("ok    " if ok else "check ") + (good if ok else bad))
 
-    print(f"homeroot {__version__} · python {sys.version.split()[0]} · {sys.platform}")
+    print(f"raynsis-hq {__version__} · python {sys.version.split()[0]} · {sys.platform}")
     settings = load_json(settings_path(), {})
     have = {m for _, m in installed(settings if isinstance(settings, dict) else {})}
     want = {m for _, _, m in HOOKS}
-    check(have >= want, f"{len(want)} hooks registered in {settings_path()}", f"missing hooks: {', '.join(sorted(want - have))} · run `homeroot install`")
+    check(have >= want, f"{len(want)} hooks registered in {settings_path()}", f"missing hooks: {', '.join(sorted(want - have))} · run `raynsis-hq install`")
     routing = load_json(base_dir() / "routing.json", None)
     check(isinstance(routing, list) and len(routing) > 0, f"routing table has {len(routing or [])} entries", f"no routing table at {base_dir() / 'routing.json'}")
     home = str(Path.home())
     mem = memory_dir(home)
     notes = list(mem.glob("*.md")) if mem.is_dir() else []
     check(mem.is_dir(), f"memory directory {mem} · {len(notes)} notes", f"no memory directory yet at {mem} (Claude Code creates it on first use from ~)")
-    check((Path.home() / "CLAUDE.md").exists(), "~/CLAUDE.md router file present", "no ~/CLAUDE.md: copy ~/.homeroot/CLAUDE.home.md there and fill it in")
+    check((Path.home() / "CLAUDE.md").exists(), "~/CLAUDE.md router file present", "no ~/CLAUDE.md: copy ~/.raynsis-hq/CLAUDE.home.md there and fill it in")
     index = mem / "MEMORY.md"
     if index.exists():
         size = index.stat().st_size
@@ -154,7 +154,12 @@ def do_search(args) -> int:
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="homeroot", description="Run Claude Code from your home directory, with no project folder to pick.")
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to a legacy code page
+        try:
+            _s.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
+    p = argparse.ArgumentParser(prog="raynsis-hq", description="Run Claude Code from your home directory, with no project folder to pick.")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("install", help="add the hooks to Claude Code's settings.json (a backup is taken first)").set_defaults(fn=do_install)
